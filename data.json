@@ -1,0 +1,46 @@
+import java.math.BigInteger;
+import java.util.Scanner;
+
+public class RootBaseConverterBigInteger {
+
+    public static BigInteger baseToDecimal(String value, int base) {
+        return new BigInteger(value, base);
+    }
+
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+
+        System.out.print("Enter number of roots (n): ");
+        int n = scanner.nextInt();
+
+        System.out.print("Enter minimum roots required (k): ");
+        int k = scanner.nextInt();
+
+        scanner.nextLine();
+
+        String[] values = new String[n];
+        int[] bases = new int[n];
+
+        for (int i = 0; i < n; i++) {
+            System.out.printf("Enter base of root %d: ", i + 1);
+            bases[i] = scanner.nextInt();
+            scanner.nextLine(); 
+
+            System.out.printf("Enter value of root %d in base %d: ", i + 1, bases[i]);
+            values[i] = scanner.nextLine();
+        }
+
+        System.out.println("\nRoots converted to decimal:");
+
+        for (int i = 0; i < n; i++) {
+            try {
+                BigInteger decimalValue = baseToDecimal(values[i], bases[i]);
+                System.out.printf("Root %d in decimal: %s\n", i + 1, decimalValue.toString());
+            } catch (NumberFormatException e) {
+                System.out.printf("Root %d conversion error: invalid digits or base.\n", i + 1);
+            }
+        }
+
+        scanner.close();
+    }
+}
